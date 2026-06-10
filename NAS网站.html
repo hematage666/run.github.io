@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智联方形NAS | 大容量私有云存储</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.5;
+        }
+
+        /* 导航栏 - 苹果经典导航 */
+        nav {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            width: 100%;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #1d1d1f;
+            margin-left: 30px;
+            font-size: 15px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 1;
+        }
+
+        /* 主视觉区 */
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            color: #515154;
+            max-width: 600px;
+            margin-bottom: 50px;
+        }
+
+        /* CSS绘制NAS产品外观（黑色方形+居中大风扇+接口） */
+        .nas-product {
+            width: 420px;
+            height: 420px;
+            background: #1a1a1a;
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            margin-bottom: 40px;
+        }
+
+        /* 居中散热大风扇 */
+        .nas-fan {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px;
+            height: 220px;
+            border: 8px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fan-core {
+            width: 60px;
+            height: 60px;
+            background: #444;
+            border-radius: 50%;
+        }
+
+        /* 底部接口区：PD、USB-C、USB-B、Type-C */
+        .nas-ports {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .port {
+            width: 40px;
+            height: 22px;
+            background: #2d2d2d;
+            border-radius: 4px;
+            border: 1px solid #555;
+        }
+
+        /* 产品图片替换位（如需真实图，隐藏绘制盒子，启用此div） */
+        .product-img {
+            display: none;
+            width: 420px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        /* 配置&价格区块 */
+        .config-section {
+            width: 90%;
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 60px 40px;
+            background: #fff;
+            border-radius: 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .price-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            border: 1px solid #e6e6e6;
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .card-capacity {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .card-price {
+            font-size: 36px;
+            color: #0071e3;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .card-desc {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .buy-btn {
+            background: #0071e3;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 24px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .buy-btn:hover {
+            background: #0077ed;
+        }
+
+        /* 接口参数说明 */
+        .param-section {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            text-align: center;
+        }
+
+        .param-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .param-item {
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            min-width: 160px;
+        }
+
+        .param-name {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* 页脚 */
+        footer {
+            background: #e6e6e6;
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            .hero-desc {
+                font-size: 16px;
+            }
+            .nas-product {
+                width: 300px;
+                height: 300px;
+            }
+            .nas-fan {
+                width: 160px;
+                height: 160px;
+            }
+            .nav-menu a {
+                margin-left: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="logo">SmartNAS</div>
+        <div class="nav-menu">
+            <a href="#product">产品</a>
+            <a href="#config">配置价格</a>
+            <a href="#interface">接口参数</a>
+            <a href="#buy">立即选购</a>
+        </div>
+    </nav>
+
+    <!-- 主视觉 + 产品外观 -->
+    <section class="hero" id="product">
+        <h1 class="hero-title">方形静音NAS 私有云存储</h1>
+        <p class="hero-desc">纯黑简约机身，大尺寸中央散热风扇，多接口全能拓展，安全守护你的每一份数据</p>
+
+        <!-- CSS绘制NAS外观（黑色方形+居中风扇+多接口） -->
+        <div class="nas-product">
+            <div class="nas-fan">
+                <div class="fan-core"></div>
+            </div>
+            <div class="nas-ports">
+                <div class="port"></div>
+                <div class="port"></div>
+                <div class="port"></div>
+                <div class="port"></div>
+            </div>
+        </div>
+
+        <!-- 真实图片替换区域（有图后删除上方nas-product，取消下方注释即可） -->
+        <!-- <img src="nas.jpg" alt="NAS产品图" class="product-img"> -->
+    </section>
+
+    <!-- 存储配置 & 售价区域 -->
+    <section class="config-section" id="config">
+        <h2 class="section-title">容量选择 随心搭配</h2>
+        <div class="price-cards">
+            <div class="price-card">
+                <div class="card-capacity">2TB 基础版</div>
+                <div class="card-price">¥899</div>
+                <div class="card-desc">日常文件、照片、视频存储首选</div>
+                <button class="buy-btn">立即选购</button>
+            </div>
+            <div class="price-card">
+                <div class="card-capacity">3TB 标准版</div>
+                <div class="card-price">¥1099</div>
+                <div class="card-desc">家庭多设备共用，海量资源存储</div>
+                <button class="buy-btn">立即选购</button>
+            </div>
+            <div class="price-card">
+                <div class="card-capacity">5TB 旗舰版</div>
+                <div class="card-price">¥1299</div>
+                <div class="card-desc">影音资料库、工作数据大容量存储</div>
+                <button class="buy-btn">立即选购</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 接口规格区域 -->
+    <section class="param-section" id="interface">
+        <h2 class="section-title">丰富接口 全能拓展</h2>
+        <div class="param-list">
+            <div class="param-item">
+                <div class="param-name">PD 快充接口</div>
+            </div>
+            <div class="param-item">
+                <div class="param-name">USB-C 接口</div>
+            </div>
+            <div class="param-item">
+                <div class="param-name">USB-B 接口</div>
+            </div>
+            <div class="param-item">
+                <div class="param-name">Type-C 拓展口</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>SmartNAS 私有网络存储设备 | 简约设计 · 稳定散热 · 大容量存储</p>
+    </footer>
+</body>
+</html>
